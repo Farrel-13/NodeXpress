@@ -26,14 +26,16 @@ void tambahPaket() {
     }
 
     string resi = generateNoResi();
-    cout << "Nomor resiASDC: " << resi << '\n';
+    cout << "Nomor resi: " << resi << '\n';
 
     string penerima = inputTeks("Nama penerima: ");
     string alamat = inputTeks("Alamat tujuan: ");
     float berat = inputBerat();
 
-    Paket* baru = new Paket{resi, penerima, alamat, berat, nullptr};
-
+    Paket* baru = new Paket{
+    resi, penerima, alamat, berat,
+    "Diproses", nullptr
+};
     if (kurir->headPaket == nullptr) {
         kurir->headPaket = baru;
     } else {
@@ -45,6 +47,7 @@ void tambahPaket() {
 
         bantu->next = baru;
     }
+    insertBST(baru);
 
     cout << "Paket berhasil ditambahkan ke kurir "
          << kurir->namaKurir << ".\n";
@@ -64,10 +67,11 @@ void lihatPaket() {
 
             Paket* paket = kurir->headPaket;
             while (paket != nullptr) {
-                cout << "\nNomor Resi : " << paket->noResi
-                     << "\nPenerima   : " << paket->penerima
-                     << "\nAlamat     : " << paket->alamat
-                     << "\nBerat      : " << paket->berat << " kg\n";
+                cout << "Nomor Resi : " << paket->noResi
+                        << "\nPenerima   : " << paket->penerima
+                        << "\nAlamat     : " << paket->alamat
+                        << "\nBerat      : " << paket->berat << " kg"
+                        << "\nStatus     : " << paket->status << '\n';
                 paket = paket->next;
             }
         }
@@ -101,4 +105,141 @@ void bersihkanMemori() {
     }
 
     headKurir = nullptr;
+    bersihkanBST();
+}
+
+
+void cariPaket() {
+    string resi = inputTeks("\nMasukkan nomor resi: ");
+
+    Paket* paket = searchBST(resi);
+
+    if (paket == nullptr) {
+        cout << "\nPaket dengan nomor resi "
+             << resi << " tidak ditemukan.\n";
+        return;
+    }
+
+    Kurir* kurir = headKurir;
+
+    while (kurir != nullptr) {
+        Paket* bantu = kurir->headPaket;
+
+        while (bantu != nullptr) {
+            if (bantu == paket) {
+                cout << "\n===== DETAIL PAKET =====\n";
+                cout << "ID Kurir   : " << kurir->idKurir << '\n';
+                cout << "Nama Kurir : " << kurir->namaKurir << '\n';
+                cout << "Nomor Resi : " << paket->noResi << '\n';
+                cout << "Penerima   : " << paket->penerima << '\n';
+                cout << "Alamat     : " << paket->alamat << '\n';
+                cout << "Berat      : " << paket->berat << " kg\n";
+                cout << "Status     : " << paket->status << '\n';
+                return;
+            }
+
+            bantu = bantu->next;
+        }
+
+        kurir = kurir->next;
+    }
+}
+
+void updateStatus() {
+    string resi = inputTeks("\nMasukkan nomor resi: ");
+
+    Paket* paket = searchBST(resi);
+
+    if (paket == nullptr) {
+        cout << "\nPaket tidak ditemukan.\n";
+        return;
+    }
+
+    cout << "\n===== UPDATE STATUS =====\n";
+    cout << "Nomor Resi    : " << paket->noResi << '\n';
+    cout << "Status Lama   : " << paket->status << '\n';
+
+    cout << "\nPilih status baru:\n";
+    cout << "1. Diproses\n";
+    cout << "2. Dalam Pengiriman\n";
+    cout << "3. Terkirim\n";
+
+    int pilihan = inputAngka("Pilihan: ", 1, 3);
+
+    switch (pilihan) {
+        case 1:
+            paket->status = "Diproses";
+            break;
+
+        case 2:
+            paket->status = "Dalam Pengiriman";
+            break;
+
+        case 3:
+            paket->status = "Terkirim";
+            break;
+    }
+
+    cout << "\nStatus paket berhasil diperbarui!\n";
+    cout << "Status Baru   : " << paket->status << '\n';
+}
+
+// Fungsi untuk menghapus paket berdasarkan nomor resi
+void hapusPaket() {
+    string resi = inputTeks("\nMasukkan nomor resi yang akan dihapus: ");
+
+    Paket* paket = searchBST(resi);
+
+    if (paket == nullptr) {
+        cout << "\nPaket dengan nomor resi "
+             << resi << " tidak ditemukan.\n";
+        return;
+    }
+
+    cout << "\n===== DETAIL PAKET =====\n";
+    cout << "Nomor Resi : " << paket->noResi << '\n';
+    cout << "Penerima   : " << paket->penerima << '\n';
+    cout << "Alamat     : " << paket->alamat << '\n';
+    cout << "Berat      : " << paket->berat << " kg\n";
+    cout << "Status     : " << paket->status << '\n';
+
+    cout << "\nYakin ingin menghapus paket ini?\n";
+    cout << "1. Ya, hapus\n";
+    cout << "2. Batal\n";
+
+    if (inputAngka("Pilihan: ", 1, 2) == 2) {
+        cout << "\nPenghapusan dibatalkan.\n";
+        return;
+    }
+
+    // Lepas paket dari linked list milik kurir
+    Kurir* kurir = headKurir;
+    bool terhapusDariKurir = false;
+
+    while (kurir != nullptr && !terhapusDariKurir) {
+        Paket* sebelum = nullptr;
+        Paket* bantu = kurir->headPaket;
+
+        while (bantu != nullptr && bantu != paket) {
+            sebelum = bantu;
+            bantu = bantu->next;
+        }
+
+        if (bantu != nullptr) {
+            if (sebelum == nullptr) {
+                kurir->headPaket = bantu->next;
+            } else {
+                sebelum->next = bantu->next;
+            }
+            terhapusDariKurir = true;
+        } else {
+            kurir = kurir->next;
+        }
+    }
+
+    // Hapus dari BST dulu, baru bebaskan memori paket
+    deleteBST(resi);
+    delete paket;
+
+    cout << "\nPaket " << resi << " berhasil dihapus.\n";
 }

@@ -4,39 +4,54 @@
 #include <string>
 using namespace std;
 
-// Struktur data untuk Paket
-struct Paket
-{
+struct Paket {
     string noResi;
     string penerima;
     string alamat;
     float berat;
-    Paket *next;
+    string status;
+    Paket* next;
 };
 
-// Struktur data untuk Kurir
-struct Kurir
-{
+struct Kurir {
     string idKurir;
     string namaKurir;
-    Kurir *next;
-    Paket *headPaket;
+    Kurir* next;
+    Paket* headPaket;
 };
 
-extern Kurir *headKurir;
+struct NodeBST {
+    Paket* data;
+    NodeBST* left;
+    NodeBST* right;
+};
 
-// Fungsi-fungsi yang digunakan dalam program
+extern Kurir* headKurir;
+extern NodeBST* rootBST;
+
+// Input
 void bersihkanInput();
-int inputAngka(const string &pesan, int minimum, int maksimum);
+int inputAngka(const string& pesan, int minimum, int maksimum);
 float inputBerat();
-string inputTeks(const string &pesan);
+string inputTeks(const string& pesan);
 
-void kurir(const string &id, const string &nama);
-Kurir *cariKurir(const string &id);
+// Kurir
+void kurir(const string& id, const string& nama);
+Kurir* cariKurir(const string& id);
 void tampilkanKurir();
 
+// Paket
 void tambahPaket();
 void lihatPaket();
 void bersihkanMemori();
+void cariPaket();
+void updateStatus();
+void hapusPaket();
+
+// BST
+void insertBST(Paket* paket);
+Paket* searchBST(const string& resi);
+void deleteBST(const string& resi);
+void bersihkanBST();
 
 #endif

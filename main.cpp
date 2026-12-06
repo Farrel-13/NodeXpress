@@ -41,16 +41,16 @@ int main()
             lihatPaket();
             break;
         case 3:
-            cout << "Fitur Cari Paket belum tersedia pada Progres 1.\n";
+            cariPaket();
             break;
         case 4:
-            cout << "Fitur Update Status belum tersedia pada Progres 1.\n";
+            updateStatus();
             break;
         case 5:
-            cout << "Fitur Hapus Paket belum tersedia pada Progres 1.\n";
+            hapusPaket();
             break;
         case 6:
-            cout << "Fitur Hitung Ongkir belum tersedia pada Progres 1.\n";
+            cout << "Fitur Hitung Ongkir belum tersedia pada Progres 2.\n";
             break;
         case 0:
             bersihkanMemori();
