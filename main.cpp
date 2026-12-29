@@ -50,7 +50,7 @@ int main()
             hapusPaket();
             break;
         case 6:
-            cout << "Fitur Hitung Ongkir belum tersedia pada Progres 2.\n";
+            hitungOngkir();
             break;
         case 0:
             bersihkanMemori();

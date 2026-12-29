@@ -13,7 +13,7 @@ string generateNoResi() {
     return resi.str();
 }
 
-// Fungsi untuk menampilkan daftar kurir yang tersedia
+// Fungsi untuk menambahkan paket baru ke kurir yang dipilih
 void tambahPaket() {
     tampilkanKurir();
 
@@ -29,13 +29,32 @@ void tambahPaket() {
     cout << "Nomor resi: " << resi << '\n';
 
     string penerima = inputTeks("Nama penerima: ");
-    string alamat = inputTeks("Alamat tujuan: ");
+    cout << "\nFormat alamat: Kota, Provinsi, Pulau\n";
+    cout << "Contoh       : Purwokerto, Jawa Tengah, Jawa\n";
+    cout << "Pulau        : Sumatra, Jawa, Bali & Nusa Tenggara,\n";
+    cout << "               Kalimantan, Sulawesi, Maluku & Papua\n";
+
+    string alamat;
+    char zona;
+
+    while (true) {
+        alamat = inputTeks("Alamat tujuan: ");
+
+        if (bacaZonaDariAlamat(alamat, zona)) {
+            break;
+        }
+
+        cout << "Alamat tidak valid. Pastikan formatnya Kota, Provinsi, Pulau "
+             << "dan pulau sesuai daftar.\n";
+    }
+
+    cout << "Zona tujuan  : " << teksZona(zona) << '\n';
     float berat = inputBerat();
 
     Paket* baru = new Paket{
-    resi, penerima, alamat, berat,
-    "Diproses", nullptr
-};
+        resi, penerima, alamat, zona, berat,
+        "Diproses", 0, nullptr
+    };
     if (kurir->headPaket == nullptr) {
         kurir->headPaket = baru;
     } else {
@@ -71,7 +90,9 @@ void lihatPaket() {
                         << "\nPenerima   : " << paket->penerima
                         << "\nAlamat     : " << paket->alamat
                         << "\nBerat      : " << paket->berat << " kg"
-                        << "\nStatus     : " << paket->status << '\n';
+                        << "\nStatus     : " << paket->status
+                        << "\nZona       : " << teksZona(paket->zona)
+                        << "\nOngkir     : " << teksOngkir(paket->ongkir) << '\n';
                 paket = paket->next;
             }
         }
@@ -135,6 +156,8 @@ void cariPaket() {
                 cout << "Alamat     : " << paket->alamat << '\n';
                 cout << "Berat      : " << paket->berat << " kg\n";
                 cout << "Status     : " << paket->status << '\n';
+                cout << "Zona       : " << teksZona(paket->zona) << '\n';
+                cout << "Ongkir     : " << teksOngkir(paket->ongkir) << '\n';
                 return;
             }
 
@@ -202,6 +225,8 @@ void hapusPaket() {
     cout << "Alamat     : " << paket->alamat << '\n';
     cout << "Berat      : " << paket->berat << " kg\n";
     cout << "Status     : " << paket->status << '\n';
+    cout << "Zona       : " << teksZona(paket->zona) << '\n';
+    cout << "Ongkir     : " << teksOngkir(paket->ongkir) << '\n';
 
     cout << "\nYakin ingin menghapus paket ini?\n";
     cout << "1. Ya, hapus\n";

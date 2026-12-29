@@ -8,8 +8,10 @@ struct Paket {
     string noResi;
     string penerima;
     string alamat;
+    char zona;      // 'A' - 'F', ditentukan dari pulau pada alamat tujuan
     float berat;
     string status;
+    int ongkir;     // 0 = belum dihitung/disimpan
     Paket* next;
 };
 
@@ -53,5 +55,15 @@ void insertBST(Paket* paket);
 Paket* searchBST(const string& resi);
 void deleteBST(const string& resi);
 void bersihkanBST();
+
+// Ongkir
+bool bacaZonaDariAlamat(const string& alamat, char& zona);
+string namaZona(char zona);
+string teksZona(char zona);
+int tarifZona(char zona);
+int hitungBiaya(float berat, char zona);
+string formatRupiah(int nilai);
+string teksOngkir(int ongkir);
+void hitungOngkir();
 
 #endif
